@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Moomin Arabia krus</title>
+<meta name="claude:search" content="Samlerapp til Moomin-krus fra Arabia, 1990 til 2026. Man markerer hvilke krus man har, ser navn, årstal, kategori og et skønnet sjældenhedstal, ser et billede af næsten hvert krus, kan uploade egne billeder og skriver personlige kommentarer. Kan filtreres på årrække. Minder om et webshop-gitter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#777;--line:#e4e4e4;--ph:#f3f3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#eee;--mut:#999;--line:#2c2c2c;--ph:#1e1e1e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--fg:#eee;--mut:#999;--line:#2c2c2c;--ph:#1e1e1e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em}
+header{padding:28px 32px 12px}
+h1{font-size:15px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
+.cnt{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 24px;padding:12px 32px 20px;align-items:end;border-bottom:1px solid var(--line)}
+.bar label{display:flex;flex-direction:column;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);gap:4px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:7px 9px;border-radius:0}
+input[type=number]{width:84px}
+.bar .chk{flex-direction:row;align-items:center;gap:8px;padding:8px 0;cursor:pointer;color:var(--fg)}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--ok)}
+button{cursor:pointer;text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+button:hover{border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 24px;padding:32px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:40px 14px;padding:20px 14px}header,.bar{padding-left:14px;padding-right:14px}}
+.img{border:2px solid var(--oc,transparent);aspect-ratio:1/1;background:var(--ph);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.img img{width:100%;height:100%;object-fit:contain}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.nm{text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.plus{width:28px;height:28px;flex:none;padding:0;border:0;font-size:22px;line-height:1;font-weight:200;text-transform:none}
+.have .nm{font-weight:600}
+.have .plus{font-size:16px;font-weight:700;background:var(--ok);color:#fff;border-radius:50%}
+:root{--ok:#1f7a3d}
+.have .img,.img.own{position:relative;border:4px solid var(--ok)}
+.have .img::after,.img.own::after{content:"✓ Har";position:absolute;top:0;left:0;background:var(--ok);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:none;padding:6px 12px}
+#ow[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.empty{padding:60px 32px;color:var(--mut)}
+dialog{border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:760px;width:calc(100% - 24px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.mw{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:700px){.mw{grid-template-columns:1fr}}
+.mw .img{aspect-ratio:1/1}
+.info{padding:24px;display:flex;flex-direction:column;gap:12px}
+.info h2{font-size:16px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:13px}
+.row span:first-child{color:var(--mut)}
+textarea{width:100%;min-height:96px;resize:vertical}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:24px}
+.add h2{grid-column:1/-1;margin:0;font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:.1em}
+.add .w{grid-column:1/-1}
+.add input,.add select{width:100%}
+</style>
+</head>
+<body>
+<header><h1>Moomin Arabia krus</h1><div class="cnt" id="cnt"></div></header>
+<div class="bar">
+<label>Fra år<input type="number" id="from" min="1990" max="2026" value="1990"></label>
+<label>Til år<input type="number" id="to" min="1990" max="2026" value="2026"></label>
+<label>Kategori<select id="cat"><option value="">Alle</option></select></label>
+<label>Status<select id="st"><option value="">Alle</option><option value="1">Har</option><option value="0">Mangler</option></select></label>
+<label>Søg<input id="q" placeholder="Dansk eller engelsk navn"></label>
+<label class="chk"><input type="checkbox" id="big"> Vis 0,4 l-krus</label>
+<button id="addb">Tilføj krus</button>
+</div>
+<main class="grid" id="grid"></main>
+
+<dialog id="dlg"><div id="dbody"></div></dialog>
+<dialog id="adlg"><form method="dialog" class="add" id="aform">
+<h2>Tilføj krus</h2>
+<input class="w" id="an" placeholder="Navn" required>
+<input id="af" type="number" placeholder="Fra år" required><input id="at" type="number" placeholder="Til år (tom = nu)">
+<select id="ac"></select><input id="ar" type="number" min="1" max="10" placeholder="Sjældenhed 1-10">
+<input class="w" id="ano" placeholder="Note (valgfri)">
+<div class="acts w"><button value="ok" id="aok">Gem</button><button value="x" formnovalidate>Annuller</button></div>
+</form></dialog>
+
+<script src="billeder.js"></script>
+<script>
+var CATS=["Tidlig serie","Karakter","Sæson","Special","Alfabet"];
+// navn, fra, til (0 = stadig i produktion), kategori, sjældenhed 1-10 (0 = beregnes automatisk), note
+var D=[
+["Green",1990,1993,0,7,"Også kaldet Green Comic Strip. Det første Moomin-krus i Teema-formen."],
+["Blue",1990,1996,0,0,"Også kaldet Painting Moomins."],
+["Rose",1990,1993,0,7,"Også kaldet Rose Comic Strip."],
+["Yellow",1990,1996,0,0,"Også kaldet Moominmamma."],
+["Dark Blue",1991,1999,0,0,"Moominpappa. Design: Camilla Moberg."],
+["Dark Green",1991,1996,0,0,"Moomintroll. Design: Camilla Moberg."],
+["Dark Yellow",1991,1999,0,0,"Little My. Design: Camilla Moberg."],
+["Dark Rose",1991,1999,0,0,"Moominmamma. Design: Camilla Moberg."],
+["Drawing",1996,2002,0,0,""],
+["Peace",1996,2002,0,0,"Motiv fra Tove Janssons postkort til Amnesty International."],
+["Office",1996,2002,0,0,"En af 90ernes mest populære krus."],
+["Love",1996,0,0,1,"Det eneste 90er-krus stadig i produktion."],
+["Christmas Greeting",1997,2002,3,0,"Startede rækken af specialkrus."],
+["Moominpappa Thinking",1999,2013,1,0,"Første krus med en figur set både forfra og bagfra."],
+["Moominmamma and Berries",1999,2013,1,0,""],
+["Moomintroll on Ice",1999,2012,1,0,""],
+["Little My Sliding",1999,2011,1,0,"Produceret 1999 til 2007 og igen i 2011 til Citymarket."],
+["Millennium",1999,2000,3,7,"Første krus med ekstra tekst på bundstemplet."],
+["Snorkmaiden",2001,2012,1,0,""],
+["Stinky",2001,2021,1,0,""],
+["Sniff, brun",2002,2008,1,6,"Kun seks år i produktion, derfor lidt færre fremstillet."],
+["Snufkin",2002,2014,1,0,"Snufkin spiller fløjte, to originaltegninger kombineret."],
+["Family",2002,2011,1,0,"Solgt 2002 til 2009 og igen i 2011."],
+["Fillyjonk",2004,2013,1,0,""],
+["Hemulen",2004,2013,1,0,"Lilla Hemulen. Den næste kom først i 2023."],
+["Christmas Mug",2004,2005,3,0,"Solgt i julesæsonen 2004 og 2005."],
+["Fazer",2004,2004,3,10,"Kun 400 stk., nummereret x/400 på bunden. Det mest eftertragtede krus."],
+["Groke",2005,0,1,0,""],
+["Moomintroll Daydreaming",2005,2005,3,9,"Ufarvet. Kun 2005 stk. til Arabia-museets udstilling."],
+["Thingumy and Bob",2005,2017,1,0,""],
+["Tooticky",2006,2015,1,0,""],
+["Dive",2006,2006,2,0,"Første sommerkrus."],
+["Dive with Seashells",2006,2006,3,10,"Sjælden udgave af Dive med muslingeskaller."],
+["Winternight",2006,2006,2,0,"Første vinterkrus."],
+["Hattifatteners",2007,0,1,0,"En af illustrator Tove Slottes egne favoritter."],
+["Dolphin Dive",2007,2007,2,0,""],
+["Snow Lantern",2007,2007,2,0,""],
+["Little My",2008,2014,1,0,"Gul Little My."],
+["Mymble",2008,0,1,0,""],
+["On the Beach",2008,2008,2,0,""],
+["Sniff",2008,2023,1,0,"Turkis udgave, lanceret samme år som den brune udgik."],
+["Bonfire",2008,2008,2,0,"Skyggen er med på motivet."],
+["Inspector",2009,2020,1,0,""],
+["Siesta",2009,2009,2,0,""],
+["Adventure",2009,2013,3,0,"Del af Adventure-serien."],
+["Christmas Surprise",2009,2009,2,0,"Sidste mørkeblå vinterkrus."],
+["Night Sailing",2010,2010,3,0,"65 år siden første Moomin-roman. Tre euro til WWF."],
+["Muddler",2010,2019,1,0,"Sniffs far."],
+["Rose Garden",2010,2010,2,0,""],
+["Skiing Competition",2010,2010,2,0,"Startede en ny vinterserie med hvid baggrund."],
+["Fuzzy",2011,2019,1,0,"Sniffs mor."],
+["Soap Bubbles",2011,2011,2,0,""],
+["Winter Games",2011,2011,2,0,""],
+["Hurray!",2012,2012,3,7,"Helsinki som World Design Capital. Begrænset tilgængelighed."],
+["Mymble’s Mother",2012,0,1,0,""],
+["Primadonna’s Horse",2012,2012,2,0,""],
+["Stockmann",2012,2012,3,8,"Til varehuset Stockmanns 150 års jubilæum."],
+["Winter Forest",2012,2012,2,0,""],
+["Snorkmaiden",2013,2019,1,0,""],
+["Moomintroll",2013,2018,1,0,""],
+["Snorkmaiden and Poet",2013,2013,2,0,""],
+["Adventure Move",2013,0,3,0,""],
+["Under the Tree",2013,2013,2,0,"Første vinterkrus udgivet sammen med en skål."],
+["Tove’s Jubilee",2014,2014,3,7,"100 år siden Tove Janssons fødsel. Hvert sjette krus har briller indeni."],
+["Moominmamma",2014,2020,1,0,""],
+["Moominpappa",2014,2022,1,0,""],
+["Sailing with Nibling and Tooticky",2014,2014,2,0,""],
+["Skiing with Mr. Brisk",2014,2014,2,0,""],
+["Moominhouse",2015,0,3,0,"Til 70 års jubilæet. Papirtag følger med."],
+["Keep Waters Clean",2015,2015,3,6,"Eksklusivt til Håll Sverige Rent."],
+["Snufkin",2015,0,1,0,""],
+["Little My",2015,2021,1,0,""],
+["Moment on the Shore",2015,2015,2,0,""],
+["Hibernation",2015,2015,2,0,""],
+["Our Coast",2016,2016,3,6,"Anden udgave til Håll Sverige Rent."],
+["Tooticky",2016,0,1,0,"Navnet står på bunden."],
+["Ancestor",2016,0,1,0,"Navnet står på bunden."],
+["Midsummer",2016,2016,2,0,"Sidste Moomin-krus produceret på Arabias fabrik i Finland."],
+["Snow Horse",2016,2016,2,0,""],
+["Summer Theatre",2017,2017,2,0,""],
+["Moominvalley",2017,2017,3,6,"Til åbningen af Moomin-museet i Tampere."],
+["True to its Origins",2017,0,3,0,""],
+["Spring Winter",2017,2017,2,0,""],
+["Thingumy and Bob",2018,0,1,0,""],
+["Hobgoblin",2018,0,1,0,""],
+["Going on Vacation",2018,2018,2,0,"Første i en række på seks sommerkrus."],
+["Friendship",2018,0,3,0,"Kun solgt i Finland indtil maj 2019."],
+["Moomin’s Day",2018,2018,3,9,"Solgt kun i Finland på én dag, 9. august 2018."],
+["Light Snowfall",2018,2018,2,0,"Første blå vinterkrus."],
+["Moomintroll",2019,0,1,0,""],
+["Ninny",2019,0,1,0,""],
+["Moominvalley Park Japan",2019,2022,3,6,"Til forlystelsesparken i Hanno, Japan."],
+["Evening Swim",2019,2019,2,0,""],
+["Last Dragon",2019,2019,3,0,"Moominvalley-animationsserien."],
+["Night of the Groke",2019,2019,3,0,"Moominvalley-animationsserien."],
+["Golden Tale",2019,2019,3,0,"Moominvalley-animationsserien."],
+["Midwinter",2019,2019,3,0,"Moominvalley-animationsserien."],
+["Sleep Well",2019,0,3,0,""],
+["Crown Snow-Load",2019,2019,2,0,""],
+["Snorkmaiden",2020,0,1,0,"Lilla Snorkmaiden."],
+["Misabel",2020,0,1,0,""],
+["Relaxing",2020,2020,2,0,""],
+["The Fire Spirit",2020,2020,3,0,"Moominvalley-animationsserien."],
+["Moominmamma’s Mural",2020,2020,3,0,"Moominvalley-animationsserien."],
+["Snow Blizzard",2020,2020,2,0,"Baggrunden er lavet med ridseteknik."],
+["Moominmamma Marmalade",2021,0,1,0,""],
+["Fillyjonk",2021,0,1,0,""],
+["Together",2021,2021,2,0,""],
+["Moomin’s Day",2021,2021,3,7,"Vinterudgaven af Moomins dag-kruset."],
+["In the Mountains",2021,2021,3,6,"Lavet til det norske marked."],
+["Yellow 0,4 l",2021,0,3,0,"Større udgave af den gule."],
+["Blue 0,4 l",2021,0,3,0,"Større udgave af den blå."],
+["Snow Moonlight",2021,2021,2,0,""],
+["Stinky in Action",2022,0,1,0,""],
+["Little My and Meadow",2022,0,1,0,""],
+["Fishing",2022,2022,2,0,""],
+["Green 0,4 l",2022,0,3,0,"Større udgave af den grønne."],
+["Rose 0,4 l",2022,0,3,0,"Større udgave af den lyserøde."],
+["ABC Snufkin",2022,2022,4,5,"Røde Kors-samling, 1 euro doneres pr. solgt."],
+["ABC Moomintroll",2022,2022,4,5,"Røde Kors-samling, 1 euro doneres pr. solgt."],
+["Winter Wonders",2022,2022,2,0,""],
+["Moominvalley Park Japan 2023",2023,0,3,6,"Kun solgt i parken og i den japanske webshop."],
+["Moominpappa",2023,0,1,0,""],
+["Hemulen",2023,0,1,0,"Nyt Hemulen-krus efter ti års pause."],
+["Garden Party",2023,2023,2,0,"Sjette og sidste sommerkrus i rækken."],
+["Love 0,4 l",2023,0,3,0,"Større Love. Begrænset hos Tokmanni."],
+["Peace 0,4 l",2023,0,3,0,"Større Peace. Begrænset hos Tokmanni."],
+["Sea Breeze",2023,2023,3,7,"Moomins dag og Arabias 150 års jubilæum."],
+["Sea Breeze Platinum",2023,2023,3,8,"Særudgave af Sea Breeze."],
+["Blue Love",2024,2025,3,0,"Blå udgave af Love. Først solgt i Japan, siden globalt."],
+["Journey",2023,2023,3,6,"Finnairs 100 års jubilæum."],
+["Sliding",2023,2023,2,0,""],
+["Sniff",2024,0,1,0,""],
+["The Muskrat",2024,0,1,0,""],
+["Berry Season",2024,2024,2,0,""],
+["Spring",2024,2024,3,6,"Moomins dag 2024."],
+["Moomintroll on Ice 0,4 l",2024,0,3,0,"Kun hos K-market i Finland."],
+["Little My Sliding 0,4 l",2024,0,3,0,"Kun hos K-market i Finland."],
+["Snorkmaiden 0,4 l",2024,0,3,0,"Kun hos K-market i Finland."],
+["Family 0,4 l",2024,0,3,0,"Kun hos K-market i Finland."],
+["Ski Jumping",2024,2024,2,0,""],
+["Home",2025,2025,3,8,"Håndmalet og nummereret 1 til 8000. Solgt via lodtrækning."],
+["Friends Forever",2025,0,1,0,""],
+["Family Time",2025,0,1,0,""],
+["Opera",2025,2025,3,7,"Solgt kun i Japan."],
+["Home at Last",2025,2025,3,7,"Solgt kun i Japan."],
+["Beach Day",2025,2025,2,0,""],
+["Home at Last 0,4 l",2025,2025,3,5,"1 euro til Røde Kors pr. solgt."],
+["Moomin’s Day",2025,2025,3,6,"Motiv fra den første Moomin-bog."],
+["Ice Swimming",2025,2025,2,0,"Sidste vinterkrus i vintersportsserien."],
+["Festive Moments",2025,2026,3,0,""],
+["BEAMS JAPAN",2026,2026,3,8,"Samarbejde med BEAMS JAPAN. Senere kortvarigt i Norden."],
+["Love 30",2026,2026,3,6,"30 års jubilæum for Love, med særligt bundstempel."],
+["Loving Care",2026,0,1,0,""],
+["The Sweethearts",2026,0,1,0,""],
+["Holiday Rush",2026,2026,2,0,"Første i den nye Riviera-serie."],
+["Summer Dance",2026,2026,3,7,"Kun solgt i Sverige."],
+["Rebel Club 0,4 l",2026,0,3,0,"Del af Rebel Club-serien."],
+["Talk it all out 0,4 l",2026,0,3,0,"Del af Rebel Club-serien."],
+["The Party Queue 0,4 l",2026,0,3,0,"Del af Rebel Club-serien."],
+["Boss Lady 0,4 l",2026,0,3,0,"Del af Rebel Club-serien."],
+["Moomin’s Day",2026,2026,3,5,"Efterårsmotiv. Tove Slottes sidste Moomin-design."],
+["Moominvalley Park Japan 2026",2026,2026,3,6,"Også kaldet Simple Joy. Tredje krus til parken i Hanno, Japan."],
+["Winternight Glow",2026,2026,3,0,"Lavet med Moomin-museet i Tampere. Motiv med Moomintroll og Groke."],
+["Gift of Love",2026,2026,3,0,"Afslutter 30 års jubilæet for Love. Erstatter årets vinterkrus."],
+["Relax",2026,2026,3,7,"Kun solgt i Japan. Motiv om sauna og onsen."],
+["Daydreams",2026,2026,3,8,"Håndmalet."],
+["Love Beige 0,4 l",2026,0,3,0,"Beige Love i stor størrelse."]
+];
+var AB={2022:"ELOV",2023:"ADFHIMNRSY",2024:"CJKPTW",2025:"BGQUXZÄ"};
+Object.keys(AB).forEach(function(y){AB[y].split("").forEach(function(l){D.push(["ABC "+l,+y,0,4,0,"Alfabetkrus i 0,4 l."])})});
+function rar(x){if(x[4])return x[4];var f=x[1],t=x[2];if(!t)return 1;var sp=t-f+1,r=sp>=10?3:sp>=6?4:sp>=3?5:sp===2?6:(x[3]===2?5:6);if(t<2015)r++;return Math.min(r,9)}
+var DK={"moomintroll":"mumitrold mumitrolden mumitroldene","moominmamma":"mumimor","moominpappa":"mumifar","moomin":"mumi mumin mumins","moominhouse":"mumihuset mumihus","moominvalley":"mumidalen","snorkmaiden":"snorkfrøken snorkfroeken","snufkin":"snusmumrik snusmumriken snusmumrikken","little":"lille","my":"my","groke":"mårran marran","hemulen":"hemulen","fillyjonk":"filifjonken filifjonk","mymble":"mimbla mymlen","tooticky":"too-ticky tootikki","hattifatteners":"hatifnatter hatifnatterne","ancestor":"forfader stamfader","muddler":"skrubben","muskrat":"bisamrotte bisamrotten","inspector":"inspektør politiinspektør","thingumy":"tingumy","poet":"digteren","love":"kærlighed","peace":"fred","office":"kontor","family":"familie","drawing":"tegning","christmas":"jul","greeting":"hilsen","mug":"krus","millennium":"årtusinde","summer":"sommer","winter":"vinter","spring":"forår","home":"hjem","ice":"is","sliding":"kælk kælketur","skiing":"skiløb ski","ski":"ski","jumping":"hop skihop","swimming":"svømning vinterbadning","swim":"svømmetur","beach":"strand","day":"dag","garden":"have","party":"fest","queue":"kø","sea":"hav","breeze":"brise","holiday":"ferie","vacation":"ferie","rush":"travlhed","journey":"rejse","friends":"venner","friendship":"venskab","forever":"for evigt","time":"tid","berry":"bær","season":"sæson","snow":"sne","moonlight":"måneskin","blizzard":"snestorm","fishing":"fisketur fiskeri","relaxing":"afslapning","together":"sammen","mountains":"bjerge","dive":"dyk","dolphin":"delfin","lantern":"lanterne","night":"nat","sailing":"sejlads sejltur","bonfire":"bål","siesta":"middagslur","surprise":"overraskelse","competition":"konkurrence","games":"lege","bubbles":"bobler","soap":"sæbe","hurray":"hurra","horse":"hest","forest":"skov","dragon":"drage","golden":"gylden","tale":"eventyr","sleep":"sov","crown":"krone","mural":"vægmaleri","marmalade":"marmelade","fire":"ild","spirit":"ånd","care":"omsorg","loving":"kærlig","sweethearts":"kærester","rebel":"rebel","club":"klub","talk":"snak","boss":"chef","lady":"dame","evening":"aften","midsummer":"sankthans midsommer","midwinter":"midvinter","hibernation":"vinterhi","theatre":"teater","origins":"oprindelse","abc":"alfabet bogstav","green":"grøn","blue":"blå","rose":"rosa lyserød","yellow":"gul","dark":"mørk","meadow":"eng","adventure":"eventyr","move":"flytte","daydreaming":"dagdrømmer","jubilee":"jubilæum","keep":"hold","waters":"vand","clean":"rent","coast":"kyst","moment":"øjeblik","shore":"strand","wonders":"vidundere","festive":"festlige","moments":"øjeblikke","last":"sidste"};
+function dkn(n){return n.toLowerCase().replace(/[’']s\b/g,"").split(/[^a-zæøå0-9]+/).map(function(w){return DK[w]||""}).join(" ")}
+function mt(m,q){var h=(m.n+" "+dkn(m.n)+" "+m.f+" "+(m.t||"")).toLowerCase();return q.split(/\s+/).filter(Boolean).every(function(t){return h.indexOf(t)>-1})}
+function nameCol(n){n=n.toLowerCase();return/green/.test(n)?"106,154,106":/blue/.test(n)?"91,127,168":/rose/.test(n)?"217,139,160":/yellow/.test(n)?"224,184,74":""}
+function oc(m){var p=pic(m),c=S.col[m.id]||(!S.img[m.id]&&p&&p[0])||nameCol(m.n);return c?' style="--oc:rgba('+c+',.6)"':""}
+function domCol(cv){var w=40,c=document.createElement("canvas");c.width=c.height=w;var x=c.getContext("2d");x.drawImage(cv,0,0,w,w);var d=x.getImageData(0,0,w,w).data,b={},best=null,bs=0;for(var i=0;i<d.length;i+=4){var r=d[i],g=d[i+1],bl=d[i+2];if(d[i+3]<128)continue;var mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);if(mn>225)continue;var k=(r>>5)+","+(g>>5)+","+(bl>>5),o=b[k]||(b[k]={n:0,r:0,g:0,b:0,s:0});o.n++;o.r+=r;o.g+=g;o.b+=bl;o.s+=mx?(mx-mn)/mx:0}Object.keys(b).forEach(function(k){var o=b[k],sc=o.n*(.4+o.s/o.n);if(sc>bs){bs=sc;best=o}});return best?Math.round(best.r/best.n)+","+Math.round(best.g/best.n)+","+Math.round(best.b/best.n):""}
+var K="moomin-krus-v2",S={own:{},note:{},img:{},col:{},custom:[]},$=function(i){return document.getElementById(i)};
+try{var r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+// ABC D stod tidligere under 2021: flyt gemte data med over til 2023
+["own","note","img","col"].forEach(function(k){var a="o:ABC D|2021",b="o:ABC D|2023";if(S[k]&&a in S[k]){if(!(b in S[k]))S[k][b]=S[k][a];delete S[k][a]}});
+// Indbygget billede fra billeder.js: [kantfarve, billed-url]. Brugerens eget billede (S.img) vinder altid.
+function pic(m){return(window.PIC||{})[m.n.toLowerCase().replace(/[^a-z0-9äöå]/g,"")+"|"+m.f]}
+function src(m){var p=pic(m);return S.img[m.id]||(p&&p[1])||""}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){alert2("Kunne ikke gemme. Billedet er måske for stort til browserens lager.");return false}}
+function alert2(m){var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;z-index:99";document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+function all(){var a=D.map(function(x){return{id:"o:"+x[0]+"|"+x[1],n:x[0],f:x[1],t:x[2],c:x[3],r:rar(x),no:x[5]}});S.custom.forEach(function(x){a.push(x)});return a.sort(function(a,b){return a.f-b.f||a.n.localeCompare(b.n)})}
+function yr(m){return m.t===m.f?String(m.f):m.f+" – "+(m.t?m.t:"nu")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var cs=$("cat"),ac=$("ac");CATS.forEach(function(c,i){cs.add(new Option(c,i));ac.add(new Option(c,i))});
+// 0,4 l: navne med "0,4 l" og bogstavkrusene (ABC Snufkin og ABC Moomintroll er 0,3 l). Egne tilføjede krus skjules aldrig.
+function isBig(m){return String(m.id).indexOf("o:")===0&&/0,4 l$|^ABC .$/.test(m.n)}
+$("big").checked=!!S.big;
+$("big").addEventListener("change",function(){S.big=this.checked;save();render()});
+function filt(){var f=+$("from").value||1990,t=+$("to").value||2026,c=$("cat").value,s=$("st").value,q=$("q").value.toLowerCase();
+return all().filter(function(m){if(!S.big&&isBig(m))return false;var e=m.t?m.t:9999;return m.f<=t&&e>=f&&(c===""||m.c==c)&&(s===""||(s==="1")===!!S.own[m.id])&&mt(m,q)})}
+function card(m){var own=!!S.own[m.id],im=src(m);
+return '<article class="'+(own?"have":"")+'"><div class="img" data-o="'+m.id+'"'+oc(m)+'>'+(im?'<img loading="lazy" src="'+im+'" alt="'+esc(m.n)+'">':"Intet billede")+'</div><div class="meta"><div><div class="nm">'+esc(m.n)+'</div><div class="sub">'+yr(m)+' · '+CATS[m.c]+'</div><div class="sub">Sjældenhed '+m.r+'/10</div></div><button class="plus" data-t="'+m.id+'" aria-label="Marker som har" aria-pressed="'+own+'">'+(own?"✓":"+")+'</button></div></article>'}
+function render(){var l=filt(),x=all(),a=x.filter(function(m){return S.big||!isBig(m)}),sk=x.length-a.length,h=a.filter(function(m){return S.own[m.id]}).length;
+$("cnt").textContent="Du har "+h+" af "+a.length+" krus. Viser "+l.length+"."+(sk?" "+sk+" krus i 0,4 l er skjult.":"");
+$("grid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">Ingen krus matcher filteret.</div>'}
+$("grid").addEventListener("click",function(e){var t=e.target.closest("[data-t]"),o=e.target.closest("[data-o]");
+if(t){var id=t.dataset.t;S.own[id]?delete S.own[id]:S.own[id]=1;save();render()}else if(o)openM(o.dataset.o)});
+["from","to","cat","st","q"].forEach(function(i){$(i).addEventListener("input",render)});
+function openM(id){var m=all().filter(function(x){return x.id===id})[0],im=src(m);
+$("dbody").innerHTML='<div class="mw"><div class="img'+(S.own[id]?" own":"")+'"'+oc(m)+'>'+(im?'<img src="'+im+'" alt="">':"Intet billede")+'</div><div class="info"><h2>'+esc(m.n)+'</h2>'+
+'<div class="row"><span>Produktion</span><span>'+yr(m)+'</span></div><div class="row"><span>Kategori</span><span>'+CATS[m.c]+'</span></div><div class="row"><span>Sjældenhed (skøn)</span><span>'+m.r+' / 10</span></div>'+
+'<div class="sub">'+esc(m.no||"")+'</div>'+
+'<textarea id="nt" placeholder="Din historie med dette krus">'+esc(S.note[id]||"")+'</textarea>'+
+'<div class="acts"><button id="ow" aria-pressed="'+!!S.own[id]+'">'+(S.own[id]?"✓ Har den":"Mangler")+'</button><button id="up">Upload billede</button>'+(S.img[id]?'<button id="rm">Fjern eget billede</button>':"")+(String(id)[0]==="c"?'<button id="dl">Slet krus</button>':"")+'<button id="cl">Luk</button></div><input type="file" id="fi" accept="image/*" hidden></div></div>';
+$("dlg").showModal();
+$("nt").oninput=function(){S.note[id]=this.value;save()};
+$("ow").onclick=function(){S.own[id]?delete S.own[id]:S.own[id]=1;save();render();openM(id)};
+$("cl").onclick=function(){$("dlg").close()};
+$("up").onclick=function(){$("fi").click()};
+if($("rm"))$("rm").onclick=function(){delete S.img[id];delete S.col[id];save();render();openM(id)};
+if($("dl"))$("dl").onclick=function(){S.custom=S.custom.filter(function(x){return x.id!==id});delete S.own[id];delete S.img[id];delete S.note[id];save();$("dlg").close();render()};
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);var old=S.img[id],oldc=S.col[id];S.img[id]=c.toDataURL("image/jpeg",.82);S.col[id]=domCol(c);if(!save()){if(old){S.img[id]=old;S.col[id]=oldc}else{delete S.img[id];delete S.col[id]}}render();openM(id)};i.src=rd.result};rd.readAsDataURL(f)}}
+$("addb").onclick=function(){$("aform").reset();$("adlg").showModal()};
+$("aform").addEventListener("submit",function(e){if(e.submitter&&e.submitter.value==="ok"){S.custom.push({id:"c"+Date.now(),n:$("an").value,f:+$("af").value,t:+$("at").value||0,c:+$("ac").value,r:Math.min(10,Math.max(1,+$("ar").value||5)),no:$("ano").value});save();render()}});
+render();
+</script>
+</body>
+</html>
